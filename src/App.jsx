@@ -2191,7 +2191,7 @@ function ServiceAttendanceTab({ t, lang, token, refreshKey }) {
           {lang === 'PT' ? 'Presença' : 'Attendance'}
         </h2>
         <div style={{display:'flex', alignItems:'center', gap:12}}>
-          <a href="https://farfromtimnah-hue.github.io/ministry-gifting/service-attendance-form.html"
+          <a href="https://dons.lagoinhatampa.com/service-attendance-form.html"
             target="_blank" rel="noreferrer"
             style={{padding:'8px 16px', borderRadius:8, background:'rgba(94,234,212,0.1)', border:'1px solid rgba(94,234,212,0.25)',
               color:'#5eead4', fontSize:12, fontFamily:"'JetBrains Mono',monospace", fontWeight:600,
@@ -4288,9 +4288,9 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
   const [qrLabel, setQrLabel] = useState("");
   const [qrFileName, setQrFileName] = useState("lagoinha-tampa-qr.png");
   const [qrUrlLabel, setQrUrlLabel] = useState("");
-  const ASSESSMENT_URL = "https://farfromtimnah-hue.github.io/ministry-gifting/";
-  const CAFE_URL = "https://farfromtimnah-hue.github.io/ministry-gifting/cafe-form.html";
-  const BAPTISM_URL = "https://farfromtimnah-hue.github.io/ministry-gifting/baptism-form.html";
+  const ASSESSMENT_URL = "https://dons.lagoinhatampa.com/";
+  const CAFE_URL = "https://dons.lagoinhatampa.com/cafe-form.html";
+  const BAPTISM_URL = "https://dons.lagoinhatampa.com/baptism-form.html";
 
   function openQrModal(url, label, fileName, urlLabel) {
     QRCode.toDataURL(url, { width: 300, margin: 2 }).then(function(dataUrl) {
@@ -4463,7 +4463,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario de Batismo":lang==="ES"?"Compartir Formulario de Bautismo":"Share Baptism Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/baptism-form.html"); }}
+              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "dons.lagoinhatampa.com/baptism-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4480,7 +4480,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario do Cafe":lang==="ES"?"Compartir Formulario del Cafe":"Share Cafe Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/cafe-form.html"); }}
+              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "dons.lagoinhatampa.com/cafe-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4523,7 +4523,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario do Cafe":lang==="ES"?"Compartir Formulario del Cafe":"Share Cafe Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/cafe-form.html"); }}
+              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "dons.lagoinhatampa.com/cafe-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4540,7 +4540,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Avaliacao":lang==="ES"?"Compartir Evaluacion":"Share Assessment"}
             </button>
             <button
-              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/"); }}
+              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "dons.lagoinhatampa.com/"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4583,7 +4583,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario de Batismo":lang==="ES"?"Compartir Formulario de Bautismo":"Share Baptism Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/baptism-form.html"); }}
+              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "dons.lagoinhatampa.com/baptism-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4600,7 +4600,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Avaliacao":lang==="ES"?"Compartir Evaluacion":"Share Assessment"}
             </button>
             <button
-              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/"); }}
+              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "dons.lagoinhatampa.com/"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4643,7 +4643,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario de Batismo":lang==="ES"?"Compartir Formulario de Bautismo":"Share Baptism Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/baptism-form.html"); }}
+              onClick={function(){ openQrModal(BAPTISM_URL, lang==="PT"?"QR Code - Formulario de Batismo":lang==="ES"?"QR Code - Formulario de Bautismo":"QR Code - Baptism Form", "lagoinha-batismo-qr.png", "dons.lagoinhatampa.com/baptism-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4660,7 +4660,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Formulario do Cafe":lang==="ES"?"Compartir Formulario del Cafe":"Share Cafe Form"}
             </button>
             <button
-              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/cafe-form.html"); }}
+              onClick={function(){ openQrModal(CAFE_URL, lang==="PT"?"QR Code - Formulario do Cafe":lang==="ES"?"QR Code - Formulario del Cafe":"QR Code - Cafe Form", "lagoinha-cafe-qr.png", "dons.lagoinhatampa.com/cafe-form.html"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4677,7 +4677,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Avaliacao":lang==="ES"?"Compartir Evaluacion":"Share Assessment"}
             </button>
             <button
-              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/"); }}
+              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":lang==="ES"?"QR Code de la Evaluacion":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "dons.lagoinhatampa.com/"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
               <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#2ABFBF" strokeWidth="1.8"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="3" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="14" y="3" width="3" height="3" fill="#2ABFBF" stroke="none"/><rect x="3" y="14" width="3" height="3" fill="#2ABFBF" stroke="none"/><line x1="12" y1="12" x2="12" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="12" x2="16" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="12" x2="19" y2="12" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="16" x2="12" y2="16" strokeWidth="3" strokeLinecap="round"/><line x1="16" y1="16" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="19" y1="16" x2="19" y2="19" strokeWidth="3" strokeLinecap="round"/><line x1="12" y1="19" x2="16" y2="19" strokeWidth="3" strokeLinecap="round"/></svg>
               {lang==="PT"?"Baixar QR Code":"Download QR Code"}
@@ -4721,7 +4721,7 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
               {"↗ "}{lang==="PT"?"Compartilhar Avaliacao":"Share Assessment"}
             </button>
             <button
-              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "farfromtimnah-hue.github.io/ministry-gifting/"); }}
+              onClick={function(){ openQrModal(ASSESSMENT_URL, lang==="PT"?"QR Code da Avaliacao":"Assessment QR Code", "lagoinha-tampa-avaliacao-qr.png", "dons.lagoinhatampa.com/"); }}
               style={{display:"inline-flex",alignItems:"center",gap:7,fontSize:12,padding:"8px 16px",
                 background:"transparent",border:"1px solid #2ABFBF",borderRadius:8,color:"#2ABFBF",
                 cursor:"pointer",fontWeight:500,transition:"all 0.18s"}}>
@@ -5089,7 +5089,7 @@ function GiftingTab({ token, role, t, lang, templatePT, templateEN, onNavigate, 
 
 // ─── MINISTRY HEALTH TAB ──────────────────────────────────────────
 const MH_API = 'https://ltc-api.farfromtimnah.workers.dev';
-const FORM_LINK = 'https://farfromtimnah-hue.github.io/ministry-gifting/ministry-leader-form.html';
+const FORM_LINK = 'https://dons.lagoinhatampa.com/ministry-leader-form.html';
 
 const MH_MINISTRIES = [
   "Worship Team","Sound","Lighting","Projection","Streaming",
@@ -9180,11 +9180,11 @@ function GroupLeaderView({ token, lang, groupName, scheduledBy }) {
               <>
                 <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:16,flexWrap:"wrap"}}>
                   {dateRange && <span style={{fontFamily:"'JetBrains Mono',monospace",fontSize:10,color:"#475a64"}}>{dateRange}</span>}
-                  <a href={`https://wa.me/?text=${encodeURIComponent("https://farfromtimnah-hue.github.io/ministry-gifting/service-attendance-form.html")}`} target="_blank" rel="noopener noreferrer"
+                  <a href={`https://wa.me/?text=${encodeURIComponent("https://dons.lagoinhatampa.com/service-attendance-form.html")}`} target="_blank" rel="noopener noreferrer"
                     style={{fontSize:11,color:"#5eead4",background:"none",border:"1px solid rgba(94,234,212,0.25)",borderRadius:5,padding:"2px 10px",textDecoration:"none",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.05em"}}>
                     📲 WhatsApp
                   </a>
-                  <button onClick={()=>navigator.clipboard.writeText("https://farfromtimnah-hue.github.io/ministry-gifting/service-attendance-form.html")}
+                  <button onClick={()=>navigator.clipboard.writeText("https://dons.lagoinhatampa.com/service-attendance-form.html")}
                     style={{fontSize:11,color:"#6b7a82",background:"none",border:"1px solid rgba(255,255,255,0.1)",borderRadius:5,padding:"2px 10px",cursor:"pointer",fontFamily:"'JetBrains Mono',monospace",letterSpacing:"0.05em"}}>
                     Copy Link
                   </button>

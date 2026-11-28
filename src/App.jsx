@@ -4190,6 +4190,88 @@ async function executeSplit(people, token, reload, setDone, setSaving, ratio, se
   setDone("Done! " + englishSpeakers.length + " English -> Pra Alice. " + aliceCount + " PT -> Pra Alice. " + rafaList.length + " PT -> Pr Rafa.");
 }
 
+// ─── Unfinished assessments (2026-11-28) ─────────────────────────
+// Answers are saved on the server as each person goes. Anyone who has not
+// finished shows here, flagged, so a pastor can send them their own link.
+function UnfinishedAssessments({ token, lang, refreshKey }) {
+  const pt = lang === "PT";
+  const [rows, setRows] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState(true);
+  const [copied, setCopied] = useState("");
+
+  const load = useCallback(() => {
+    setFailed(false);
+    fetch(`${API}/attempts`, { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => {
+        if (r.status === 401 || r.status === 403) return [];
+        if (!r.ok) throw new Error("attempts " + r.status);
+        return r.json();
+      })
+      .then(d => setRows(Array.isArray(d) ? d : []))
+      .catch(() => setFailed(true));
+  }, [token]);
+  useEffect(() => { load(); }, [load, refreshKey]);
+
+  const linkFor = r => "https://dons.lagoinhatampa.com/?a=" + r.attempt_id;
+  const when = v => {
+    const d = new Date(String(v).replace(" ", "T") + "Z");
+    return isNaN(d) ? v : d.toLocaleString(pt ? "pt-BR" : "en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+  };
+  const send = r => {
+    const name = r.preferred_name || "";
+    const theirs = String(r.language || "PT").toUpperCase();
+    const msg = theirs === "EN"
+      ? `Hi ${name}! We saw you started the Gifting Assessment and have not finished yet. Your answers are saved. Pick up where you left off: ${linkFor(r)}`
+      : theirs === "ES"
+      ? `¡Hola ${name}! Vimos que empezaste la Evaluación de Dones y todavía no la terminaste. Tus respuestas están guardadas. Continúa donde quedaste: ${linkFor(r)}`
+      : `Oi ${name}! Vimos que você começou a Avaliação de Dons e ainda não terminou. Suas respostas estão salvas. Continue de onde parou: ${linkFor(r)}`;
+    window.open("https://wa.me/" + String(r.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(msg), "_blank");
+  };
+  const copy = r => {
+    navigator.clipboard.writeText(linkFor(r)).then(() => setCopied(r.attempt_id)).catch(() => window.prompt("Link", linkFor(r)));
+  };
+
+  if (failed) {
+    return (
+      <div role="alert" style={{marginBottom:20,padding:"12px 16px",borderRadius:12,border:"1px solid rgba(239,68,68,0.4)",color:"#ef4444",fontSize:13}}>
+        {pt ? "Não foi possível carregar as avaliações incompletas." : "Could not load unfinished assessments."}{" "}
+        <button onClick={load} style={{background:"transparent",border:"1px solid #ef4444",color:"#ef4444",borderRadius:999,padding:"4px 12px",cursor:"pointer",marginLeft:8}}>{pt ? "Tentar de novo" : "Try again"}</button>
+      </div>
+    );
+  }
+  if (!rows || rows.length === 0) return null;
+
+  const btn = {fontSize:12,fontWeight:700,padding:"7px 14px",borderRadius:999,cursor:"pointer",border:"1px solid #2ABFBF",background:"transparent",color:"#2ABFBF"};
+  return (
+    <div style={{marginBottom:20,border:"1px solid rgba(245,158,11,0.45)",borderRadius:14,background:"rgba(245,158,11,0.06)"}}>
+      <button onClick={() => setOpen(!open)} style={{width:"100%",textAlign:"left",background:"transparent",border:"none",color:"#f59e0b",fontWeight:800,fontSize:14,padding:"14px 16px",cursor:"pointer"}}>
+        {pt ? "Avaliações incompletas" : "Unfinished assessments"} ({rows.length}) {open ? "▾" : "▸"}
+      </button>
+      {open && rows.map(r => (
+        <div key={r.attempt_id} style={{display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",justifyContent:"space-between",padding:"12px 16px",borderTop:"1px solid rgba(255,255,255,0.08)"}}>
+          <div style={{minWidth:180}}>
+            <div style={{fontWeight:700}}>
+              {r.preferred_name || (pt ? "Sem nome" : "No name")}{" "}
+              <span style={{fontSize:10,fontWeight:800,padding:"2px 8px",borderRadius:999,background:"rgba(245,158,11,0.18)",color:"#f59e0b",marginLeft:6}}>
+                {r.status === "submit_failed" ? (pt ? "ENVIO FALHOU" : "SENDING FAILED") : (pt ? "INCOMPLETA" : "INCOMPLETE")}
+              </span>
+            </div>
+            <div style={{fontSize:12,color:"#8a99a1",marginTop:3}}>
+              {r.answered_count} / {r.total_questions || 72} {pt ? "respostas" : "answers"} · {String(r.language || "").toUpperCase()} · {pt ? "última atividade" : "last activity"} {when(r.updated_at)}
+              {!r.whatsapp && <> · {pt ? "sem WhatsApp" : "no WhatsApp"}</>}
+            </div>
+          </div>
+          <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+            {r.whatsapp && <button style={{...btn,background:"#2ABFBF",color:"#0a1a1a"}} onClick={() => send(r)}>{pt ? "Enviar link no WhatsApp" : "Send link on WhatsApp"}</button>}
+            <button style={btn} onClick={() => copy(r)}>{copied === r.attempt_id ? (pt ? "Link copiado" : "Link copied") : (pt ? "Copiar link" : "Copy link")}</button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, fbUser, viewMode, refreshKey }) {
   const [people, setPeople] = useState([]);
   const [search, setSearch] = useState("");
@@ -4316,6 +4398,8 @@ function PeopleTab({ token, role, t, lang, templatePT, templateEN, onNavigate, f
   return (
     <div style={{padding:"24px 28px"}}>
       <style>{css}</style>
+
+      <UnfinishedAssessments token={token} lang={lang} refreshKey={refreshKey} />
 
       {/* Discipleship-stage sub-view toggle — 6 mutually exclusive tabs */}
       <style>{`.disc-pill-row::-webkit-scrollbar{display:none;}`}</style>
